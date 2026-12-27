@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Najam, Video Editor</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4efe6;--ink:#2a241e;--mute:#6a5f54;--card:#fffaf2;--v:#9a4f2c;--a:#2b6a63;--play:#b3432f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141d1b;--ink:#f2ebdd;--mute:#aab7ae;--card:#1f2d2a;--v:#d9a066;--a:#6fb3a2;--play:#e8826a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141d1b;--ink:#f2ebdd;--mute:#aab7ae;--card:#1f2d2a;--v:#d9a066;--a:#6fb3a2;--play:#e8826a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Archivo,system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:40px 20px}
+h1{font-size:clamp(4rem,22vw,9rem);line-height:.9;margin:0;font-stretch:125%;font-weight:800}
+h2{font-size:1.4rem;margin:48px 0 14px}
+.role{font-size:1.3rem;margin:12px 0 28px;color:var(--mute)}
+.tl{position:relative;display:grid;gap:6px;padding:14px 0}
+.tl div{display:flex;gap:4px}
+.tl span{height:22px;border-radius:4px;background:var(--v)}
+.tl div+div span{background:var(--a)}
+.tl::after{content:"";position:absolute;top:0;bottom:0;left:38%;width:2px;background:var(--play)}
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.work figure{margin:0}
+.frame{aspect-ratio:16/9;background:var(--card);border-radius:8px;display:grid;place-items:center;color:var(--mute);overflow:hidden}
+.frame iframe,.frame a{width:100%;height:100%;border:0}
+.frame a{display:grid;place-items:center;color:var(--ink)}
+dl{margin:0}dt{font-weight:700;margin-top:14px}dd{margin:0;color:var(--mute)}
+a{color:var(--v)}
+h1{color:var(--ink);text-shadow:1px 1px 0 #8886,2px 2px 0 #8884,0 10px 24px #0004}
+video,.types{box-shadow:0 14px 0 var(--v),0 30px 40px #0007;transform:perspective(900px) rotateX(var(--x,4deg)) rotateY(var(--y,0deg));transition:transform .2s}
+ul,dl{background:var(--card);border-radius:12px;padding:18px 18px 18px 36px;box-shadow:6px 8px 0 var(--a),0 18px 30px #0004}
+dl{padding-left:18px}
+@media (prefers-reduced-motion:reduce){video,.types{transition:none}}
+h1{text-shadow:0 2px 0 #0003,0 10px 24px #0005}
+ul,dl{box-shadow:0 14px 30px #0003}
+video,.types{box-shadow:0 22px 40px #0006}
+ul.chips{list-style:none;display:flex;flex-wrap:wrap;gap:12px;padding:20px;border:1px solid #8884}
+.chips li{padding:10px 16px;border-radius:10px;background:var(--bg);border:1px solid #8885;box-shadow:0 8px 16px #0004;animation:float 5s ease-in-out infinite}
+.chips li:nth-child(even){animation-delay:-2.5s}
+@keyframes float{50%{transform:translateY(-6px)}}
+dt{display:flex;align-items:center;gap:10px}dd{margin-left:38px}
+dt svg{width:28px;height:28px;fill:none;stroke:var(--v);stroke-width:1.8;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){.chips li{animation:none}}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;background:var(--card);padding:18px;border-radius:14px}
+.types span{display:grid;place-items:center;text-align:center;padding:16px 8px;border-radius:10px;background:var(--bg);box-shadow:0 4px 10px #0003}
+video,.types{box-shadow:0 18px 34px #0005}
+.sw dt{display:flex;align-items:center;gap:10px}
+.sw svg{width:28px;height:28px;flex:none;fill:none;stroke:var(--a);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sw dd{margin-left:38px}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+.app{display:grid;justify-items:center;text-align:center;gap:6px;padding:24px 12px;border-radius:16px;background:var(--card);border:1px solid #8884;box-shadow:0 18px 34px #0005;transform:perspective(600px) rotateX(var(--x,6deg)) rotateY(var(--y,0deg));transform-style:preserve-3d;transition:transform .2s;touch-action:pan-y}
+.app img{width:88px;height:88px;object-fit:contain;transform:translateZ(36px);filter:drop-shadow(0 10px 10px #0006);animation:bob 4s ease-in-out infinite}
+.app span{color:var(--mute);font-size:.9rem}
+@keyframes bob{50%{translate:0 -6px}}
+@media (prefers-reduced-motion:reduce){.app{transition:none}.app img{animation:none}}
+.types button{font:inherit;color:var(--ink);cursor:pointer;padding:16px 8px;border-radius:10px;background:var(--bg);border:1px solid #8884;box-shadow:0 4px 10px #0003}
+.types button:hover,.types button:focus-visible{border-color:var(--a);outline:2px solid var(--a)}
+dialog{width:min(92vw,560px);border:1px solid #8886;border-radius:14px;padding:16px;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#000b}
+dialog video{display:block;width:100%;max-height:65vh;background:#000;border-radius:8px;transform:none;box-shadow:none;margin:12px 0}
+dialog button{font:inherit;padding:8px 18px;border-radius:8px;cursor:pointer}
+.hero{position:relative;perspective:700px}
+.orbit{position:absolute;right:0;top:20px;width:190px;height:190px;transform-style:preserve-3d;animation:turn 12s linear infinite;pointer-events:none}
+.orbit i{position:absolute;inset:0;border-radius:50%;border:14px double var(--v);box-shadow:0 0 30px #0004}
+.orbit i:nth-child(2){transform:rotateY(60deg);border-color:var(--a)}
+.orbit i:nth-child(3){transform:rotateY(120deg);border-color:var(--play)}
+@keyframes turn{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+.hero h1{position:relative;animation:pop 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{opacity:0;transform:perspective(600px) translateZ(-500px) rotateX(70deg)}}
+.rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:top}
+@keyframes rise{from{opacity:0;transform:perspective(800px) rotateX(-45deg) translateY(50px)}}
+@media (max-width:620px){.orbit{width:110px;height:110px;top:150px}}
+@media (prefers-reduced-motion:reduce){.hero h1,.rise{animation:none}.orbit{animation:none;transform:rotateX(-20deg) rotateY(30deg)}}
+.tl.tilt{padding:22px 18px;background:var(--card);border:1px solid #8884;border-radius:16px;box-shadow:0 8px 0 #0004,0 22px 34px #0005;transform:perspective(600px) rotateX(var(--x,12deg)) rotateY(var(--y,0deg));transform-style:preserve-3d;transition:transform .2s;touch-action:pan-y}
+.tl.tilt>div{transform:translateZ(22px)}
+.tl.tilt span{box-shadow:0 6px 0 #0006,inset 0 2px 0 #fff6}
+@media (prefers-reduced-motion:reduce){.tl.tilt{transition:none}}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.contact a{display:grid;gap:4px;text-align:center;padding:18px 10px;border-radius:14px;background:var(--card);border:1px solid #8884;color:var(--ink);text-decoration:none;overflow-wrap:anywhere;box-shadow:0 14px 26px #0004;transform:perspective(600px) rotateX(var(--x,4deg)) rotateY(var(--y,0deg));transition:transform .2s;touch-action:pan-y}
+.contact b{color:var(--a)}
+@media (prefers-reduced-motion:reduce){.contact a{transition:none}}
+.agency{display:inline-flex;gap:14px;align-items:center;padding:14px 20px;border-radius:14px;background:var(--card);border:1px solid var(--a);color:var(--ink);font-weight:700;text-decoration:none}
+.agency span{color:var(--a)}
+.app,.contact a,.types button,.agency{transition:translate .25s,box-shadow .25s,transform .2s}
+.app:hover,.app:active,.contact a:hover,.contact a:active,.types button:hover,.types button:active,.agency:hover,.agency:active{translate:0 -6px;box-shadow:0 16px 30px color-mix(in srgb,var(--a) 35%,transparent)}
+@media (prefers-reduced-motion:reduce){.app,.contact a,.types button,.agency{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+<h1>Najam</h1>
+<p class="role">Video editor with 2 years of experience</p>
+<div class="tl tilt" aria-hidden="true">
+<div><span style="flex:3"></span><span style="flex:2"></span><span style="flex:4"></span><span style="flex:1"></span></div>
+<div><span style="flex:5"></span><span style="flex:2"></span><span style="flex:3"></span></div>
+</div>
+</div>
+<h2>What I edit</h2>
+<div class="types tilt"><button type="button">Talking head</button><button type="button">Reels and shorts</button><button type="button">Cash cow</button></div>
+<h2>Portfolio video</h2>
+<video controls playsinline preload="metadata" src="portfolio.mp4" style="width:100%;aspect-ratio:16/9;border-radius:8px;background:#000"></video>
+<p>Intro video with animated style demos.</p>
+<h2>Software</h2>
+<div class="apps"><div class="app tilt"><img src="pr.png" alt=""><b>Adobe Premiere Pro</b><span>Video editing</span></div><div class="app tilt"><img src="ae.png" alt=""><b>Adobe After Effects</b><span>Motion graphics and effects</span></div><div class="app tilt"><img src="capcut.png" alt=""><b>CapCut</b><span>Short-form video</span></div></div>
+<h2>Experience</h2>
+<p>Worked with the agency</p>
+<a class="agency" href="https://acemmagency.com" target="_blank" rel="noopener">Acemmagency.com <span aria-hidden="true">↗</span></a>
+<h2>Contact me</h2>
+<div class="contact"><a class="tilt" href="https://wa.me/923155670001" target="_blank" rel="noopener"><b>WhatsApp</b>0315 5670001</a><a class="tilt" href="mailto:abbasinajam326@gmail.com"><b>Email</b>abbasinajam326@gmail.com</a></div>
+</main>
+<dialog id="box"><h3 id="name" style="margin:0"></h3><video controls playsinline hidden></video><p id="none">This video is coming soon.</p><form method="dialog"><button>Close</button></form></dialog>
+<script>
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)
+document.querySelectorAll("main video,.tilt").forEach(v=>{
+v.addEventListener("pointermove",e=>{const r=v.getBoundingClientRect();v.style.setProperty("--y",((e.clientX-r.left)/r.width-.5)*10+"deg");v.style.setProperty("--x",(.5-(e.clientY-r.top)/r.height)*10+"deg")});
+["pointerleave","pointercancel"].forEach(n=>v.addEventListener(n,()=>{v.style.removeProperty("--x");v.style.removeProperty("--y")}))});
+</script>
+<script>
+// Category name -> video file, e.g. "Podcasts":"podcast.mp4"
+const clips={"Talking head":"talking.mp4","Cash cow":"cashcow.mp4","Reels and shorts":"reels.mp4"};
+const box=document.getElementById("box"),player=box.querySelector("video");
+document.querySelectorAll(".types button").forEach(b=>b.addEventListener("click",()=>{
+const f=clips[b.textContent];document.getElementById("name").textContent=b.textContent;
+player.hidden=!f;document.getElementById("none").hidden=!!f;box.showModal();
+if(f){player.src=f;player.play().catch(()=>{})}}));
+box.addEventListener("close",()=>{player.pause();player.removeAttribute("src")});
+</script>
+<script>
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.style.opacity="";e.target.classList.add("rise");io.unobserve(e.target)}}));
+document.querySelectorAll("main>h2").forEach(el=>{el.style.opacity=0;io.observe(el)})}
+</script>
+</body>
+</html>
